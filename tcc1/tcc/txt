@@ -1,0 +1,37 @@
+CREATE DATABASE IF NOT EXISTS cardapio_agil;
+USE cardapio_agil;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  company_name VARCHAR(255) NOT NULL,
+  cnpj VARCHAR(20) NOT NULL,
+  start_date DATE NOT NULL
+);
+
+CREATE TABLE menus (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  layout INT DEFAULT 1,
+  company_image VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  menu_id INT NOT NULL,
+  name VARCHAR(255) NOT NULL,
+  description TEXT,
+  price DECIMAL(10,2) NOT NULL,
+  category VARCHAR(100),
+  photo VARCHAR(255),
+  active BOOLEAN DEFAULT TRUE,
+  FOREIGN KEY (menu_id) REFERENCES menus(id) ON DELETE CASCADE
+);  
+
+SELECT * FROM products;
+
+ALTER TABLE users ADD COLUMN plan VARCHAR(20) DEFAULT 'gratis' AFTER cnpj;
+ALTER TABLE menus ADD COLUMN name VARCHAR(255) NOT NULL DEFAULT 'Meu Cardápio' AFTER user_id;
